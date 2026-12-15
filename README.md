@@ -26,6 +26,8 @@ Standalone:
   /dev-next    where the repo stands, what to do next
   /handoff     a prompt to continue in a fresh session
   /doc-review  a separate agent checks docs against their sources
+  /dev-prune   lists what a repo no longer needs, removes it when asked
+               a separate agent tries to refute the list first
 ```
 
 ## Install
