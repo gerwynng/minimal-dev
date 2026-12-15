@@ -34,10 +34,37 @@ Standalone:
 npx skills add gerwynng/minimal-dev -g -a claude-code
 ```
 
-This uses the [skills CLI](https://github.com/vercel-labs/skills). `-g`
-installs for all your projects; without it, only for the current one.
-`-a claude-code` installs for Claude Code only, which the skills are written
-for.
+This uses the [skills CLI](https://github.com/vercel-labs/skills), which
+needs Node 22.20 or later. `-g` installs for all your projects; without it,
+only for the current one. `-a claude-code` installs for Claude Code only,
+which the skills are written for. The install can replace an installed skill
+of the same name, such as `handoff` or `doc-review`.
+
+## In your repo
+
+```
+your-repo/
+├── CLAUDE.md, AGENTS.md    # your rules; they override /dev-lead
+├── minimal-dev/
+│   ├── plans/<name>.md     # the plan; kept out of git (.git/info/exclude)
+│   └── config.yaml         # optional settings
+└── .claude/worktrees/      # worktrees for parallel tasks; kept out of git too
+```
+
+`/dev-lead`:
+
+- builds on the branch `feat/<name>` and ends each commit subject with its
+  task id, as in `(T1)`. Resuming and `/dev-next` look for both, so rules
+  that change them stop a resumed run finding its work.
+- needs a working tree that is clean apart from the plan and `config.yaml`.
+- asks before pushing, unless you or your rules say to push without asking.
+- opens the pull request with the GitHub CLI (`gh`). Without a signed-in
+  `gh` it pushes the branch and gives you the pull request text; without a
+  git remote it stops at the reviewed local branch.
+
+Run `/dev-plan` and `/dev-lead` from the main checkout. In a
+`claude --worktree` session, the plan and git's exclude file aren't where
+they look for them.
 
 ## License
 
