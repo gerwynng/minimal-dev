@@ -10,24 +10,24 @@ The skills are plain Markdown, with no scripts or hooks. Each is a folder in
 ```
 For a feature of three or more tasks:
 
-  /dev-plan    one agent writes the plan
-               a separate agent reviews it
+  /dev-plan        one agent writes the plan
+                   a separate agent reviews it
       ↓
-  you          approve the plan
+  you              approve the plan
       ↓
-  /dev-lead    one agent leads as tech lead
-               subagents build the tasks, in parallel where they can
-               a separate agent reviews the finished branch
+  /dev-lead        one agent leads as tech lead
+                   subagents build the tasks, in parallel where they can
+                   a separate agent reviews the finished branch
       ↓
-  you          review the pull request
+  you              review the pull request
 
 Standalone:
 
-  /dev-next    where the repo stands, what to do next
-  /handoff     a prompt to continue in a fresh session
-  /doc-review  a separate agent checks docs against their sources
-  /dev-prune   lists what a repo no longer needs, removes it when asked
-               a separate agent tries to refute the list first
+  /dev-next        where the repo stands, what to do next
+  /dev-handoff     a prompt to continue in a fresh session
+  /dev-doc-review  a separate agent checks docs against their sources
+  /dev-prune       lists what a repo no longer needs, removes it when asked
+                   a separate agent tries to refute the list first
 ```
 
 ## Install
@@ -40,7 +40,7 @@ This uses the [skills CLI](https://github.com/vercel-labs/skills), which
 needs Node 22.20 or later. `-g` installs for all your projects; without it,
 only for the current one. `-a claude-code` installs for Claude Code only,
 which the skills are written for. The install can replace an installed skill
-of the same name, such as `handoff` or `doc-review`.
+of the same name.
 
 ## In your repo
 

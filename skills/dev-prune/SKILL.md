@@ -1,6 +1,6 @@
 ---
 name: dev-prune
-description: List what a repo no longer needs, and remove it safely when asked. Sweeps for dead code, tests that check nothing another test doesn't, superseded docs and unreferenced files, has a fresh-context subagent try to show each removal is unsafe, shows the list with its evidence, then removes what survives and reruns the checks. Use whenever the user asks to clean up, tidy or slim down a repo or a part of it, asks what is dead, stale, useless or safe to delete across its code, tests, docs or files, including when they want only the list and nothing removed, or wants a cleanup branch or PR checked for anything it shouldn't delete, even if they don't say "dev-prune". Not for tidying up after a merge (branches, worktrees), for removing one thing the user already named (do that directly), for refactoring or simplifying code that stays (/simplify), for checking a doc that stays against its sources (/doc-review), or for freeing disk space or deleting files outside the repo.
+description: List what a repo no longer needs, and remove it safely when asked. Sweeps for dead code, redundant tests, superseded docs and unreferenced files, and has a fresh-context subagent try to show each removal is unsafe before anything goes. Use whenever the user asks to clean up, tidy or slim down a repo or a part of it, asks what is dead, stale, useless or safe to delete across its code, tests, docs or files, including when they want only the list and nothing removed, or wants a cleanup branch or PR checked for anything it shouldn't delete, even if they don't say "dev-prune". Not for tidying up after a merge (branches, worktrees), for removing one thing the user already named (do that directly), for refactoring or simplifying code that stays (/simplify), for checking a doc that stays against its sources (/dev-doc-review), or for freeing disk space or deleting files outside the repo.
 argument-hint: "[what to sweep, e.g. the whole repo, src/, the tests, or a cleanup PR]"
 ---
 
@@ -23,7 +23,7 @@ Look for:
 
 - **Code nothing uses**: functions, modules, flags, options, dependencies, assets, style tokens. Run the linters the project has, and a dead-code finder for its language if one runs without being added to the project. Their output is a lead, not a verdict: they flag code that is reached by a name built at runtime, and miss code that only its own test calls.
 - **Tests that add nothing**: a test can go only when you can name the test that would still fail for every break this one catches. A test that looks like a repeat is often the only check on one branch of a condition.
-- **Docs that are superseded**: whole docs and sections that describe what no longer exists or that a later doc replaced, and plans that are finished. A doc that stays but may be wrong is `/doc-review`'s job: name it in the report and leave it.
+- **Docs that are superseded**: whole docs and sections that describe what no longer exists or that a later doc replaced, and plans that are finished. A doc that stays but may be wrong is `/dev-doc-review`'s job: name it in the report and leave it.
 - **Files nothing references**: old scripts, duplicates, generated output committed by mistake.
 - **Untracked and ignored files** in the scope: list them, and nothing more. Git can't bring them back, so they are never removed on your judgment.
 
@@ -73,6 +73,6 @@ Keep it short; the user reads it to decide whether the cleanup can be merged:
 - what was kept that the user would expect gone, with the reason
 - untracked files that could go, with their sizes, listed and not deleted
 - the checks before and after
-- docs that stay and look wrong, as candidates for `/doc-review`
+- docs that stay and look wrong, as candidates for `/dev-doc-review`
 
 If nothing was worth removing, drop the list. The whole report is two or three sentences, about 60 words: that the scope is already lean, what you searched and with which tools, and any untracked files or Your call items. Leave out what you found in use, the checks that passed, and the steps you skipped.

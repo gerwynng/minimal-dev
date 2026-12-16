@@ -1,6 +1,6 @@
 ---
-name: handoff
-description: Write one self-contained prompt that lets a fresh session carry on the current work, whatever the reason for the break, such as context running out or about to be compacted, a /clear, a new session, another repo, or pausing the project until later. Checks git and PR state first, then prints a short prompt in a single fenced block with the goal, current state, what was and wasn't verified, decisions, open questions, next steps, how to verify, gotchas, and files to read. When the next step is a single command, gives just that line. Use when the user asks for a handoff, a handoff prompt, a prompt or one-liner for a new or fresh session, what to paste after /clear, or how to pick the work up again after compacting, clearing, or stopping for the day, even if they don't say "handoff". Not for a summary the user wants to read in this session, a PR description, or notes for a human teammate.
+name: dev-handoff
+description: Write one self-contained prompt that lets a fresh session carry on the current work, whatever the reason for the break, such as context running out or about to be compacted, a /clear, a new session, another repo, or pausing the project until later. Checks git and PR state first, then prints the prompt in one fenced block, or just the command when the next step is one. Use when the user asks for a handoff, a handoff prompt, a prompt or one-liner for a new or fresh session, what to paste after /clear, or how to pick the work up again after compacting, clearing, or stopping for the day, even if they don't say "dev-handoff". Not for a summary the user wants to read in this session, a PR description, or notes for a human teammate.
 argument-hint: "[focus, e.g. the contact page]"
 ---
 
