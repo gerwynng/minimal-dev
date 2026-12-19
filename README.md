@@ -32,6 +32,20 @@ Standalone:
 
 ## Install
 
+As a plugin, in a Claude Code session (2.1.275 or later):
+
+```text
+/plugin install minimal-dev --marketplace gerwynng/minimal-dev
+```
+
+The skills then answer to `/minimal-dev:dev-lead` and so on, and to the
+short `/dev-lead` unless another skill or command has that name. Auto-update
+is off until you turn it on for the `minimal-dev` marketplace under
+Marketplaces in `/plugin`; otherwise update with
+`claude plugin update minimal-dev@minimal-dev`.
+
+Or copy the skills into Claude Code's skills folder:
+
 ```sh
 npx skills add gerwynng/minimal-dev -g -a claude-code
 ```
@@ -41,6 +55,9 @@ needs Node 22.20 or later. `-g` installs for all your projects; without it,
 only for the current one. `-a claude-code` installs for Claude Code only,
 which the skills are written for. The install can replace an installed skill
 of the same name.
+
+Install one way, not both: both copies would load, and the copied skills would
+take the short names.
 
 ## In your repo
 

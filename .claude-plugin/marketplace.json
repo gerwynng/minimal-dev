@@ -1,0 +1,12 @@
+{
+  "name": "minimal-dev",
+  "description": "The minimal-dev skills for Claude Code",
+  "owner": { "name": "Gerwyn Ng" },
+  "plugins": [
+    {
+      "name": "minimal-dev",
+      "source": "./",
+      "description": "Simple orchestration for Claude Code, in a few small skills"
+    }
+  ]
+}
