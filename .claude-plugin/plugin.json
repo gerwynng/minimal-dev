@@ -1,7 +1,7 @@
 {
   "name": "minimal-dev",
   "version": "0.1.0",
-  "description": "Simple orchestration for Claude Code, in a few small skills: one agent leads, subagents build, and a separate agent reviews.",
+  "description": "Simple subagent orchestration for Claude Code, in plain Markdown skills: one agent leads, subagents build, and a separate agent reviews.",
   "author": { "name": "Gerwyn Ng" },
   "homepage": "https://github.com/gerwynng/minimal-dev",
   "repository": "https://github.com/gerwynng/minimal-dev",

@@ -6,7 +6,7 @@
     {
       "name": "minimal-dev",
       "source": "./",
-      "description": "Simple orchestration for Claude Code, in a few small skills"
+      "description": "Simple subagent orchestration for Claude Code, in plain Markdown skills"
     }
   ]
 }

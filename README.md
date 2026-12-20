@@ -1,11 +1,11 @@
 # minimal-dev
 
-Simple orchestration for [Claude Code](https://claude.com/claude-code), in a
-few small skills: one agent leads, subagents build, and a separate agent
-reviews.
+Simple subagent orchestration for [Claude Code](https://claude.com/claude-code),
+in plain Markdown skills: one agent leads, subagents build, and a separate
+agent reviews.
 
-The skills are plain Markdown, with no scripts or hooks. Each is a folder in
-[`skills/`](skills/); read them before you install.
+There are no scripts or hooks. Each skill is a folder in [`skills/`](skills/);
+read them before you install.
 
 ```
 For a feature of three or more tasks:
