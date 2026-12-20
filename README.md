@@ -56,6 +56,15 @@ only for the current one. `-a claude-code` installs for Claude Code only,
 which the skills are written for. The install can replace an installed skill
 of the same name.
 
+To update the copied skills:
+
+```sh
+npx skills update -g --source gerwynng/minimal-dev
+```
+
+Use `-p` in place of `-g` for a project install. This updates only the skills
+you have; to get skills added since, run the install command again.
+
 Install one way, not both: both copies would load, and the copied skills would
 take the short names.
 
