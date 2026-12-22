@@ -25,6 +25,7 @@ Standalone:
 
   /dev-next        where the repo stands, what to do next
   /dev-handoff     a prompt to continue in a fresh session
+                   /dev-handoff compact: a short note for /compact instead
   /dev-doc-review  a separate agent checks docs against their sources
   /dev-prune       lists what a repo no longer needs, removes it when asked
                    a separate agent tries to refute the list first
