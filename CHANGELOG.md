@@ -12,6 +12,13 @@ Until 1.0.0, a breaking change bumps the minor version, not the major.
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-22
+
+- `/dev-handoff compact` prints a one-line `/compact` note, not a full prompt,
+  for when you are about to compact the session.
+- `/dev-handoff` leaves mistakes the session has already corrected out of the
+  full prompt.
+
 ## 0.1.0 - 2026-12-19
 
 - First public release, with six skills: `/dev-next`, `/dev-plan`,
