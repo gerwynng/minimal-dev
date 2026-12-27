@@ -23,6 +23,11 @@ Commands that must pass at the end, e.g. `npm run check`, `uv run pytest`.
 
 ## Tasks
 
+Unless `/dev-lead` is running this plan: build on the branch
+`feat/<this file's name without .md>`, commit each task on its own with `(T<n>)`
+at the end of the subject, then set its Status to `done`. `/dev-next` and
+`/dev-lead` find the progress that way.
+
 ### T1: <short name>
 
 - **Status:** todo | done
@@ -32,7 +37,7 @@ Commands that must pass at the end, e.g. `npm run check`, `uv run pytest`.
 - **Do:** what to build, pointing at existing code to mirror (`path:line`)
 - **Done when:** a runnable check that proves it works (a named test passing,
   a command and its expected output)
-- **Findings:** investigation tasks only; `/dev-lead` writes the answer here
+- **Findings:** investigation tasks only; the answer goes here
 
 ### T2: ...
 

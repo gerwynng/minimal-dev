@@ -12,7 +12,7 @@ The argument `compact` on its own asks for the compact note (§2). Any other arg
 
 For a compact note, skip these checks: this session can still run them after compacting.
 
-Memory of a long session drifts from what git says, and where they disagree, git wins. Run these in each repo the work touched, each as its own command, not joined with `&&` or `;`, which a worktree guard refuses:
+Where your memory of the session and git disagree, git wins. Run these in each repo the work touched, each as its own command, not joined with `&&` or `;`, which a worktree guard refuses:
 
 - `git branch --show-current`, `git status --short`, and `git log --oneline -5`. An empty branch name means a detached HEAD: report the commit SHA instead.
 - `git log --oneline @{u}..` for unpushed commits (no upstream means nothing is pushed)
@@ -23,7 +23,7 @@ Then open the documents the work follows, such as a plan, spec, design doc, or t
 
 If a check fails, get it to run before writing anything: look for a project note about the tool, such as one in CLAUDE.md, and follow it. If it can't be run at all, say in State which one, and that what it would have confirmed is not verified: a caveat given only to the user never reaches the next session.
 
-A test, build, or deploy counts as passing only if it ran this session after the last edit to what it covers; otherwise write "not verified", since a stale "tests pass" is the claim most likely to send the next session the wrong way. Don't commit, push, or finish the work yourself: the handoff describes the state, it doesn't change it.
+A test, build, or deploy counts as passing only if it ran this session after the last edit to what it covers; otherwise write "not verified", since a stale "tests pass" is the claim most likely to send the next session the wrong way. Don't commit, push, or finish the work yourself.
 
 ## 2. Compact note, one-liner or full prompt
 
@@ -49,8 +49,8 @@ These sections, in this order. Leave out a section that has nothing in it. Don't
 4. **Open questions**: what the next steps rest on that only the user can settle and hasn't, such as a requirement you inferred, a proposal they didn't answer, a request you could read two ways, or work you planned to add that they didn't ask for, however sensible: the next session would otherwise build it as if they had. Write each as a question for the user, with your guess marked as a guess. Something a test or a look at the code would settle isn't one.
 5. **Next steps**: numbered, concrete. A step that rests on an open question says so.
 6. **Verify**: the exact commands, and what passing looks like.
-7. **Gotchas**: things that cost time this session and would again, each with what triggers it and what gets past it. A problem that is over for good, such as a full disk since cleared or a network drop, isn't one. Report what it left behind where that belongs, for example a check that never ran under State, and name the problem there in a few words, without the error text, so the next session knows the failure wasn't the code's.
-8. **Read first**: the files to open before starting, with a few words on what each one settles. In a repo there is always something to list: the documents you opened in §1, or the files the next step changes when there are none. If the work is on a branch other than the default, name that branch here too, as in `Read first (on feat/x)`: the next session may start on the default branch, where a file committed only on the work's branch isn't.
+7. **Gotchas**: things that cost time this session and would again, each with what triggers it and what gets past it. A problem that is over for good, such as a rate limit since reset or a network drop, isn't one. Report what it left behind where that belongs, for example a check that never ran under State, and name the problem there in a few words, without the error text, so the next session knows the failure wasn't the code's.
+8. **Read first**: the files to open before starting, with a few words on what each one settles. In a repo there is always something to list: the documents you opened in §1, or the files the next step changes when there are none. If the work is on a branch other than the default, name that branch here too, as in `Read first (on feat/x)`: the next session may start on the default branch, which may not have the file.
 
 Rules:
 - Absolute paths, exact names and exact commands. No "as discussed", "the earlier fix", or anything else that needs this conversation.

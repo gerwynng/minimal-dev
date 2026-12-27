@@ -12,7 +12,7 @@ If a focus was given, weight the survey and the ranking toward it, but still run
 
 ## 1. Find what the owner is doing now
 
-Docs say what the project was meant to be; recent activity says what the owner is doing now. Where they disagree, activity wins for "now", and the disagreement is itself a finding. Look at:
+Where the docs and recent activity disagree about what the owner is doing now, activity wins, and the disagreement is itself a finding. Look at:
 
 - README, CLAUDE.md/AGENTS.md, docs, changelog, CI config.
 - The default branch (`<default>`: what `origin/HEAD` points to, else `main` or `master`). `git log --format='%h %ad %s' --date=short -20` on the current and default branches; `git branch -a --sort=-committerdate`, and `git log --oneline <default>..<branch>` for recent unmerged branches. Remote-tracking refs are as of the last fetch, so flag remote state as guessed.
@@ -20,7 +20,7 @@ Docs say what the project was meant to be; recent activity says what the owner i
 - `gh pr list` and `gh issue list`, if `gh` works and the repo has a remote.
 - `minimal-dev/plans/*.md`, the plans `/dev-plan` and `/dev-lead` keep. They're untracked, so from a linked worktree read them in the main worktree, the first path `git worktree list` prints. A plan's branch is `feat/<plan filename stem>`. While that branch exists unmerged, git decides a code task's state, not its `Status:` line: the task is done when `git log --oneline <default>..feat/<stem>` shows a commit ending in `(T<id>)`. Search only that range, because a `(T<id>)` commit already on `<default>` belongs to an earlier plan. A task that changes no tracked files, such as an investigation, has no commit; it is done when its Status is `done` and its Findings are filled in. Then place the plan in the first of these that fits:
   - **Finished**: its work reached `<default>`. Either the branch is merged (`git branch --merged <default>`), or a PR from it was merged (`gh pr list --state merged --head feat/<stem>`), which is the only trace a squash merge leaves once the branch is gone. Without `gh`, a plan whose branch is gone and whose every Status is `done` is finished, flagged as guessed. A finished plan is not a next step.
-  - **Interrupted**: the branch exists unmerged with tasks left. Resume it with `/dev-lead`.
+  - **Interrupted**: the branch exists unmerged with tasks left.
   - **Stopped at the finish**: every task is committed on the branch, but it is unpushed or has no PR.
   - **Not started**: there is no branch and every Status is `todo`.
   - **Abandoned**, only on evidence: the branch is gone with tasks left and no merged PR, or `<default>` has since reworked the plan's Files.
@@ -31,12 +31,12 @@ If the repo is too large to read fully, sample the parts recent commits touch an
 ## 2. Check health
 
 - Run the project's checks (tests, lint, type check) as its instructions or config define them, in check-only modes (no formatter `--write`, no snapshot updates). Skip any that would install dependencies, need the network, or run long, such as end-to-end suites, and say you skipped them. Record each command and its result. If there are none, say so.
-- Run `git status --short` before and after the checks. A check can still write despite check-only flags: a runner syncing a virtualenv, a lockfile update, build output. Report anything new beyond untracked caches as a finding, and leave it as it is.
+- Run `git status --short` before and after the checks. A check can write despite check-only flags, such as a synced virtualenv or a lockfile. Report anything new beyond untracked caches as a finding, and leave it as it is.
 - Check what the docs promise against the code: commands, flags, setup steps, and features the README describes. Reading the code is enough; run a documented command only if it's quick and local.
 
 ## 3. Rank
 
-At most five next steps, fewer if fewer are worth doing. Rank by: what unblocks the owner's current work first, then what's broken or risky, then value for effort. An unfinished, unabandoned plan normally comes first: resuming it with `/dev-lead <plan path>`.
+At most five next steps, fewer if fewer are worth doing. Rank by: what unblocks the owner's current work first, then what's broken or risky, then value for effort. An unfinished, unabandoned plan normally comes first: suggest asking Claude to build what is left of `<plan path>`, or `/dev-lead <plan path>` when a leftover worktree holds a task's partial work.
 
 A step that depends on the answer to one of your questions, or that runs into a risk you list, says so in the step: if a large PR has had no review, the step is to review it, then merge.
 
@@ -45,11 +45,11 @@ Size each step, as advice for the user:
 - **M**: about a session; one or two tasks. Also done directly.
 - **L**: several tasks. Worth a `/dev-plan` first.
 
-Give each step exactly one of S, M, or L, alone in parentheses after its title as in the example below, so the sizes scan at a glance. For a decision, put the size of the work it would start in the parentheses, and any condition in the text after them: "**Decide on the hosted API** (L). If you go ahead, plan it with `/dev-plan`."
+Give each step exactly one of S, M, or L, alone in parentheses after its title as in the example below, so the sizes scan at a glance. For a decision, put the size of the work it would start in the parentheses, and any condition in the text after them: "**Decide on Windows support** (L). If you go ahead, plan it with `/dev-plan`."
 
 ## 4. Report
 
-Every next step and finding cites its evidence in the item itself: a path, `path:line`, a commit, or the command whose output showed it. A step that only follows from another, such as merging once the work is done, cites the step it depends on. A finding that something is missing cites the command or place that showed it, such as `git remote -v` for no remote. Start anything you couldn't check with *Guessed:* and say what it rests on; most items should need no flag, so the ones that have it stand out as the ones to verify. A doc saying something only shows what the doc says, not that the code does it, so a figure or claim you take from a doc, report, or note and haven't checked is *Guessed:* and cites that file.
+Every next step and finding cites its evidence in the item itself: a path, `path:line`, a commit, or the command whose output showed it. A step that only follows from another, such as merging once the work is done, cites the step it depends on. A finding that something is missing cites the command or place that showed it, such as `git remote -v` for no remote. Start anything you couldn't check with *Guessed:* and say what it rests on; most items should need no flag. A figure or claim you take from a doc, report, or note and haven't checked is *Guessed:* too, and cites that file.
 
 For example, a status and two steps:
 
@@ -60,7 +60,7 @@ For example, a status and two steps:
 
 Print the report in chat, in this order. Don't write a file unless the user asks for one.
 
-1. **Where it stands**: three or four sentences, five at most, however large the repo, on what the project is for, its state, which checks pass, and what the owner is doing now. Flag any of it that is guessed. Leave counts, PR details and plan details to the steps and findings that use them; this part is the summary someone reads first.
+1. **Where it stands**: three or four sentences, five at most, however large the repo, on what the project is for, its state, which checks pass, and what the owner is doing now. Flag any of it that is guessed. Leave counts, PR details and plan details to the steps and findings that use them.
 2. **Next steps**: numbered, each with what, why, size, and evidence.
 3. **Broken, risky, or docs vs code**: failing checks, risks, and mismatches between docs and code, most consequential first. If there are many, list the worst and count the rest. Say "none found" rather than omitting the section.
 4. **Questions for you**: only intent, priorities, or facts outside the repo. Leave the section out if there are none.

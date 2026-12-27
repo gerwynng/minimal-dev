@@ -1,12 +1,11 @@
 # Preferences
 
-Both skills share two settings. This file is identical in `dev-plan` and
-`dev-lead` so each skill works on its own; change both copies together.
+`/dev-plan` and `/dev-lead` share two settings.
 
 | Setting | Options | Default |
 |---|---|---|
 | Reviewer | opus, fable | opus |
-| Developers | auto, or one of haiku, sonnet, opus | auto (the tier table) |
+| Developers | auto, or one of haiku, sonnet, opus | auto |
 
 **Where they come from**, first match wins:
 
@@ -23,16 +22,14 @@ developers: auto
 ```
 
 Write a config file only when the user asks to remember their choices: the
-repo's `minimal-dev/config.yaml` for this repo (the default when they don't
-say), or `~/.config/minimal-dev/config.yaml` for all projects, creating or
-replacing the file. Never write to CLAUDE.md, AGENTS.md, or anything under
-`.claude/`. They belong to the user and may be shared, generated, or just an
-include of another file, and Claude Code guards `.claude/` against writes.
+repo's file by default, or the `~/.config` one for all projects, creating or
+replacing it. Never write to CLAUDE.md, AGENTS.md, or anything under `.claude/`,
+which belong to the user.
 
-**Reviewer** set to fable falls back to opus whenever fable can't be used for the review:
-the harness or the account rejects the model, or a usage or rate limit stops
-it. Run the review on opus instead, and tell the user once that opus reviewed.
+**Reviewer** reviews the plan that `/dev-plan` writes. If fable can't be used
+(the harness or the account rejects it, or a usage or rate limit stops it), run
+the review on opus and tell the user once.
 
-**Developers** limits which models implement tasks. With `auto`, each task uses
-the tier the plan assigns. With one model, every task uses it and escalation
-stops there. Any other value means `auto`; tell the user once.
+**Developers** limits which models `/dev-lead` builds with. With `auto`, each
+task uses the Model the plan gives it. With one model, every task uses it and
+escalation stops there. Any other value means `auto`; tell the user once.

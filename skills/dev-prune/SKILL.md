@@ -4,9 +4,9 @@ description: List what a repo no longer needs, and remove it safely when asked. 
 argument-hint: "[what to sweep, e.g. the whole repo, src/, the tests, or a cleanup PR]"
 ---
 
-A cleanup's first list over-reaches. Something looks dead because nothing imports it, but its length sets a constant, a doc cites it as the way to reproduce a result, the project's records still list it as open, or it is the only test of one branch of a condition. The session that built the list believes it, so rereading the list there finds little; an agent told only to break it finds these. You build the list, arrange that review, and remove what survives.
+A cleanup's first list over-reaches. Something looks dead because nothing imports it, but its length sets a constant, a doc cites it as the way to reproduce a result, the project's records still list it as open, or it is the only test of one branch of a condition. So you build the list, hand it to an agent whose only job is to break it, and remove what survives.
 
-A sweep can also find almost nothing. When the repo is already lean, say so in a few lines. Don't pad the list to have something to remove.
+Don't pad the list to have something to remove.
 
 ## 1. Settle the scope
 
@@ -22,14 +22,14 @@ Run the project's checks once as a baseline, and note the failures that are alre
 Look for:
 
 - **Code nothing uses**: functions, modules, flags, options, dependencies, assets, style tokens. Run the linters the project has, and a dead-code finder for its language if one runs without being added to the project. Their output is a lead, not a verdict: they flag code that is reached by a name built at runtime, and miss code that only its own test calls.
-- **Tests that add nothing**: a test can go only when you can name the test that would still fail for every break this one catches. A test that looks like a repeat is often the only check on one branch of a condition.
+- **Tests that add nothing**: a test can go only when you can name the test that would still fail for every break this one catches.
 - **Docs that are superseded**: whole docs and sections that describe what no longer exists or that a later doc replaced, and plans that are finished. A doc that stays but may be wrong is `/dev-doc-review`'s job: name it in the report and leave it.
 - **Files nothing references**: old scripts, duplicates, generated output committed by mistake.
 - **Untracked and ignored files** in the scope: list them, and nothing more. Git can't bring them back, so they are never removed on your judgment.
 
 Beside each candidate, record its evidence: the searches that found no use (code, tests, docs, CI, build and config files, names built from strings), and for anything that holds information, where else that information is kept. Drop a candidate you can't support.
 
-On a large repo, or when the user asks for subagents, split the search across read-only subagents by area. Run them on sonnet unless the user named a model: searching is cheap work, and you check each claim they return yourself before it goes on the list.
+On a large repo, or when the user asks for subagents, split the search across read-only subagents by area. Run them on sonnet unless the user named a model, and check each claim they return yourself before it goes on the list.
 
 Sort the list into three groups:
 
