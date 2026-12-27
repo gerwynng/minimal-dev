@@ -45,7 +45,7 @@ Task rules:
 
 ## 3. Review
 
-Spawn one reviewer subagent on the Reviewer model with the plan path and this brief:
+Once the plan's save has succeeded, and not in the same step, spawn one reviewer subagent on the Reviewer model with the plan path and this brief:
 
 > Find what the implementation plan at <path> overlooks, for the repo at <cwd>. The user asked for: <their request and answers in their own words, or the step or issue they pointed at>. Read the code the plan references. Look for: a Goal that isn't what the user asked for, or that no task's Done when proves; wrong assumptions about the existing code; missing tasks or edge cases; anything that would break what works today, or lose data; tasks whose Files overlap but aren't sequenced; Done-when checks that would pass with the feature broken; a much simpler way to reach the Goal.
 >

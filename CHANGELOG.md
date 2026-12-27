@@ -12,6 +12,11 @@ Until 1.0.0, a breaking change bumps the minor version, not the major.
 
 ## Unreleased
 
+## 0.3.1 - 2026-12-27
+
+- `/dev-plan` saves the plan before it starts the reviewer, so that a blocked save
+  no longer wastes a review.
+
 ## 0.3.0 - 2026-12-27
 
 - `/dev-lead` no longer reviews code: the lead checks each task only against the
